@@ -1,0 +1,63 @@
+18:16
+Phần 1 — Phân tích và Thiết kế Giải pháp
+Hàm phụ trợ: find_student(records, student_id)
+
+Input: records — list dictionary, student_id — chuỗi đã chuẩn hóa viết hoa
+
+Output: int — index trong list, hoặc -1 nếu không thấy
+
+Lợi ích của việc tách hàm này: logic tìm kiếm được dùng ở cả 4 chức năng (2, 3, 4, 5). Nếu không tách, cùng một vòng for sẽ phải viết lại 4 lần. Khi cần thay đổi cách tìm kiếm (ví dụ tìm không phân biệt hoa thường), chỉ cần sửa đúng một chỗ.
+
+Hàm phụ trợ: validate_positive_int(value_input)
+
+Input: chuỗi nhập từ bàn phím
+
+Output: int nếu hợp lệ (số nguyên dương), None nếu không hợp lệ
+
+Dùng chung cho chức năng 2, 3, 5 để tránh lặp logic kiểm tra.
+
+Hàm phụ trợ: get_status(current_points)
+
+Input: int điểm hiện có
+
+Output: str chuỗi trạng thái
+
+Phân tích Input/Output 6 hàm chính
+
+display_statements(records) — Input: list. Output: None, chỉ in màn hình.
+
+redeem_rewards(records) — Input: list. Output: None, giảm current_points, tăng spent_points.
+
+appeal_score(records) — Input: list. Output: None, giảm spent_points, tăng current_points và refunded_points.
+
+activate_multiplier(records) — Input: list. Output: None, cập nhật multiplier.
+
+grade_assignment(records) — Input: list. Output: None, tăng current_points theo điểm gốc nhân hệ số.
+
+Pseudocode Chức năng 2 — redeem_rewards
+
+Nhận mã HV → chuẩn hóa upper/strip → gọi find_student
+Nếu index == -1 → báo không tìm thấy → thoát
+
+Vòng lặp nhận số điểm tiêu:
+    Gọi validate_positive_int(nhập vào)
+    Nếu không hợp lệ → báo lỗi → lặp lại
+    Nếu điểm tiêu > current_points → báo "Số dư không đủ" → lặp lại
+    Nếu hợp lệ → thoát vòng lặp
+
+current_points -= điểm tiêu
+spent_points  += điểm tiêu
+In thông báo thành công
+Pseudocode Chức năng 5 — grade_assignment
+
+Nhận mã HV → chuẩn hóa → gọi find_student
+Nếu index == -1 → báo không tìm thấy → thoát
+
+Vòng lặp nhận điểm gốc:
+    Gọi validate_positive_int(nhập vào)
+    Nếu không hợp lệ → báo lỗi → lặp lại
+    Nếu hợp lệ → thoát vòng lặp
+
+actual_points = điểm gốc * multiplier  (làm tròn thành int)
+current_points += actual_points
+In hệ số hiện tại, điểm thực nhận, thông báo thành công
